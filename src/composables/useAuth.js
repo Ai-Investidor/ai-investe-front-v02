@@ -15,6 +15,11 @@ export default function useAuth() {
     const { data } = authService.onAuthStateChange((event, session) => {
       store.setSession(session);
 
+      if (event === "PASSWORD_RECOVERY") {
+        router.push("/nova-senha");
+        return;
+      }
+
       if (event === "SIGNED_IN") {
         router.push("/");
       }
@@ -177,7 +182,12 @@ export default function useAuth() {
       const { error } = await authService.updatePassword(newPassword);
 
       if (error) {
-        NotifyError("Não foi possível atualizar a senha.");
+        const msg = error?.message?.toLowerCase() ?? "";
+        if (msg.includes("same password") || msg.includes("different from")) {
+          NotifyError("A nova senha não pode ser igual à senha atual.");
+        } else {
+          NotifyError("Não foi possível atualizar a senha.");
+        }
         return false;
       }
 

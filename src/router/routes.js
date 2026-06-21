@@ -41,6 +41,11 @@ const routes = [
         component: () => import("pages/ConfirmEmail/PageConfirmEmail.vue"),
         meta: { isPublic: true },
       },
+      {
+        path: "nova-senha",
+        component: () => import("pages/ResetPassword/PageResetPassword.vue"),
+        meta: { isPublic: true },
+      },
     ],
   },
 
